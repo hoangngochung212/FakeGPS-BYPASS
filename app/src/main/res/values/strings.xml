@@ -29,6 +29,10 @@
     <string name="guide_dev_options">Trên Xiaomi HyperOS: vào Cài đặt → Giới thiệu điện thoại → chạm 7 lần vào \"Phiên bản OS\" để bật Tuỳ chọn nhà phát triển. Sau đó mở Tuỳ chọn nhà phát triển và chọn FakeGPS Office ở mục \"Chọn ứng dụng vị trí giả\".</string>
 
     <string name="hint_tap_map">Chạm lên bản đồ để chọn toạ độ</string>
+    <string name="hint_search_place">Tìm địa chỉ hoặc nhập lat, lng</string>
+    <string name="action_search">Tìm</string>
+    <string name="error_search_not_found">Không tìm thấy địa điểm</string>
+    <string name="error_search_failed">Lỗi tìm kiếm, kiểm tra kết nối mạng</string>
     <string name="hint_point_name">Tên điểm (vd: Văn phòng)</string>
     <string name="hint_accuracy">Độ chính xác / Accuracy (m)</string>
     <string name="hint_altitude">Độ cao / Altitude (m)</string>

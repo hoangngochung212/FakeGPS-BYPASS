@@ -2,14 +2,25 @@ package com.mytool.fakegpsoffice.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.mytool.fakegpsoffice.R
 import com.mytool.fakegpsoffice.databinding.ActivityMapPickerBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
 
 class MapPickerActivity : AppCompatActivity() {
 
@@ -60,6 +71,16 @@ class MapPickerActivity : AppCompatActivity() {
             binding.tvPickedCoords.text = getString(R.string.hint_tap_map)
         }
 
+        binding.btnSearch.setOnClickListener { performSearch() }
+        binding.etSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                performSearch()
+                true
+            } else {
+                false
+            }
+        }
+
         binding.btnConfirmPoint.setOnClickListener {
             val point = pickedPoint ?: return@setOnClickListener
             val result = Intent().apply {
@@ -69,6 +90,75 @@ class MapPickerActivity : AppCompatActivity() {
             setResult(RESULT_OK, result)
             finish()
         }
+    }
+
+    private fun performSearch() {
+        val query = binding.etSearch.text.toString().trim()
+        if (query.isEmpty()) return
+
+        hideKeyboard()
+        parseCoordinates(query)?.let { point ->
+            moveToAndPick(point)
+            return
+        }
+
+        binding.btnSearch.isEnabled = false
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { queryNominatim(query) }
+            binding.btnSearch.isEnabled = true
+            result.onSuccess { point ->
+                if (point != null) {
+                    moveToAndPick(point)
+                } else {
+                    Toast.makeText(this@MapPickerActivity, R.string.error_search_not_found, Toast.LENGTH_SHORT).show()
+                }
+            }.onFailure {
+                Toast.makeText(this@MapPickerActivity, R.string.error_search_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun parseCoordinates(text: String): GeoPoint? {
+        val parts = text.split(",").map { it.trim() }
+        if (parts.size != 2) return null
+        val lat = parts[0].toDoubleOrNull() ?: return null
+        val lng = parts[1].toDoubleOrNull() ?: return null
+        if (lat !in -90.0..90.0 || lng !in -180.0..180.0) return null
+        return GeoPoint(lat, lng)
+    }
+
+    private fun queryNominatim(query: String): Result<GeoPoint?> = runCatching {
+        val encoded = URLEncoder.encode(query, "UTF-8")
+        val url = URL("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=$encoded")
+        val conn = (url.openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 8000
+            readTimeout = 8000
+            // Nominatim requires a descriptive User-Agent header.
+            setRequestProperty("User-Agent", "$packageName/1.0")
+        }
+        try {
+            val body = conn.inputStream.bufferedReader().use { it.readText() }
+            val arr = JSONArray(body)
+            if (arr.length() == 0) return@runCatching null
+            val obj = arr.getJSONObject(0)
+            GeoPoint(obj.getDouble("lat"), obj.getDouble("lon"))
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun moveToAndPick(point: GeoPoint) {
+        updatePickedPoint(point)
+        binding.mapView.controller.animateTo(point)
+        if (binding.mapView.zoomLevelDouble < 16.0) {
+            binding.mapView.controller.setZoom(16.0)
+        }
+    }
+
+    private fun hideKeyboard() {
+        val imm = getSystemService(InputMethodManager::class.java)
+        imm?.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
     }
 
     override fun onResume() {
