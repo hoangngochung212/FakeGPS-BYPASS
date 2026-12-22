@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FakeGPS Office</string>
+
+    <string name="title_map_picker">Chọn vị trí trên bản đồ</string>
+    <string name="title_settings">Cài đặt giả lập</string>
+
+    <string name="status_running">Đang giả lập vị trí</string>
+    <string name="status_stopped">Đã dừng</string>
+    <string name="status_starting">Đang khởi động...</string>
+    <string name="no_point_selected">Chưa chọn điểm nào</string>
+    <string name="empty_points">Chưa có điểm đã lưu. Nhấn \"Chọn điểm trên bản đồ\" để thêm (vd: Văn phòng).</string>
+    <string name="unnamed_point">Điểm chưa đặt tên</string>
+    <string name="saved_points_title">Điểm đã lưu</string>
+
+    <string name="action_start">Bắt đầu</string>
+    <string name="action_stop">Dừng</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="action_delete">Xoá</string>
+    <string name="action_rename">Đổi tên</string>
+    <string name="action_pick_on_map">Chọn điểm trên bản đồ</string>
+    <string name="action_confirm_point">Chọn điểm này</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="action_open_dev_options">Mở Tuỳ chọn nhà phát triển</string>
+    <string name="action_ignore_battery">Tắt tối ưu pin (chống bị kill)</string>
+
+    <string name="warning_mock_not_selected">Chưa chọn FakeGPS Office làm ứng dụng giả lập vị trí. Vào Cài đặt → Giới thiệu điện thoại → chạm 7 lần vào Phiên bản OS để bật Tuỳ chọn nhà phát triển, sau đó chọn ứng dụng này trong \"Chọn ứng dụng vị trí giả\".</string>
+    <string name="guide_dev_options">Trên Xiaomi HyperOS: vào Cài đặt → Giới thiệu điện thoại → chạm 7 lần vào \"Phiên bản OS\" để bật Tuỳ chọn nhà phát triển. Sau đó mở Tuỳ chọn nhà phát triển và chọn FakeGPS Office ở mục \"Chọn ứng dụng vị trí giả\".</string>
+
+    <string name="hint_tap_map">Chạm lên bản đồ để chọn toạ độ</string>
+    <string name="hint_point_name">Tên điểm (vd: Văn phòng)</string>
+    <string name="hint_accuracy">Độ chính xác / Accuracy (m)</string>
+    <string name="hint_altitude">Độ cao / Altitude (m)</string>
+    <string name="hint_interval">Chu kỳ cập nhật (giây)</string>
+    <string name="label_jitter">Bật nhiễu ngẫu nhiên (jitter 0–10 m)</string>
+
+    <string name="dialog_save_point_title">Lưu điểm mới</string>
+    <string name="dialog_rename_title">Đổi tên điểm</string>
+    <string name="dialog_delete_title">Xoá điểm đã lưu</string>
+    <string name="dialog_delete_message">Bạn có chắc muốn xoá \"%1$s\"?</string>
+
+    <string name="notification_channel_name">Dịch vụ giả lập GPS</string>
+    <string name="notification_channel_desc">Thông báo cố định khi FakeGPS Office đang chạy</string>
+    <string name="notification_title">Đang giả lập: %1$s</string>
+
+    <string name="error_no_point_selected">Hãy chọn hoặc thêm một điểm trước khi bắt đầu</string>
+    <string name="error_mock_not_allowed">Ứng dụng chưa được chọn làm ứng dụng vị trí giả trong Tuỳ chọn nhà phát triển</string>
+    <string name="error_location_permission">Cần cấp quyền Vị trí để chạy dịch vụ nền</string>
+    <string name="error_dev_options_unavailable">Không mở được Tuỳ chọn nhà phát triển. Hãy bật thủ công trong Cài đặt.</string>
+    <string name="error_battery_settings_unavailable">Không mở được cài đặt tối ưu pin.</string>
+    <string name="error_invalid_settings">Giá trị không hợp lệ. Accuracy và chu kỳ phải ≥ 1.</string>
+    <string name="battery_already_unrestricted">Ứng dụng đã được bỏ tối ưu pin.</string>
+    <string name="settings_saved">Đã lưu cài đặt</string>
+</resources>
